@@ -42,7 +42,8 @@ fi
 # Concatenate videos using FFmpeg
 output_file="concatenated_output.mp4"
 echo "Concatenating videos into $output_file..."
-ffmpeg -f concat -safe 0 -i "$temp_file" -c copy "$output_file"
+# Encode video with NVIDIA NVENC and audio as AAC for MP4 compatibility.
+ffmpeg -f concat -safe 0 -i "$temp_file" -c:v h264_nvenc -preset p5 -rc vbr -cq 23 -b:v 0 -c:a aac "$output_file"
 
 # Check if FFmpeg command was successful
 if [ $? -eq 0 ]; then
